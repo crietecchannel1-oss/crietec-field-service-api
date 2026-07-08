@@ -426,7 +426,21 @@ async function generateImage(prompt, uploadedImage, options = {}) {
 }
 
 app.get('/health', (_req, res) => {
-  res.json({ ok: true, service: 'CrieteC Filter API', persistence: supabase ? 'supabase' : existsSync(dataPath) ? 'file' : 'memory', supabase: Boolean(supabase) });
+  const envStatus = {
+    openai: hasEnv('OPENAI_API_KEY'),
+    adminKey: hasEnv('ADMIN_API_KEY'),
+    supabaseUrl: hasEnv('SUPABASE_URL'),
+    supabaseServiceRole: hasEnv('SUPABASE_SERVICE_ROLE_KEY'),
+    supabaseAnon: hasEnv('SUPABASE_ANON_KEY'),
+    supabaseBucket: hasEnv('SUPABASE_STORAGE_BUCKET')
+  };
+  res.json({
+    ok: true,
+    service: 'CrieteC Filter API',
+    persistence: supabase ? 'supabase' : existsSync(dataPath) ? 'file' : 'memory',
+    supabase: Boolean(supabase),
+    env: envStatus
+  });
 });
 
 
