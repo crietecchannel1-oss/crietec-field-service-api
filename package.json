@@ -1,0 +1,30 @@
+{
+    "name":  "filtro-ia",
+    "version":  "0.1.0",
+    "private":  true,
+    "workspaces":  [
+                       "apps/*"
+                   ],
+    "scripts":  {
+                    "dev:api":  "npm --workspace apps/api run dev",
+                    "dev:admin":  "npm --workspace apps/admin-web run dev",
+                    "dev:mobile":  "npm --workspace apps/mobile run start",
+                    "build":  "npm --workspaces run build --if-present",
+                    "lint":  "npm --workspaces run lint --if-present",
+                    "test:api":  "node scripts/api-smoke-test.mjs",
+                    "validate:readiness":  "node scripts/validate-readiness.mjs",
+                    "admin:key:copy":  "node scripts/copy-admin-key.mjs",
+                    "build:android:preview":  "eas build -p android --profile preview",
+                    "build:android:prod":  "eas build -p android --profile production",
+                    "build:ios:prod":  "eas build -p ios --profile production",
+                    "api:url:set":  "node scripts/set-api-url.mjs",
+                    "docker:api:build":  "docker build -f Dockerfile.api -t crietec-filter-api .",
+                    "docker:admin:build":  "docker build -f Dockerfile.admin -t crietec-filter-admin .",
+                    "release:preflight":  "node scripts/release-preflight.mjs",
+                    "production:gate":  "node scripts/production-gate.mjs",
+                    "submit:android":  "eas submit -p android --profile production",
+                    "submit:ios":  "eas submit -p ios --profile production",
+                    "supabase:env:set":  "node scripts/set-supabase-env.mjs",
+                    "supabase:check":  "node scripts/supabase-check.mjs"
+                }
+}

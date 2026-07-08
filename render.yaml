@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: crietec-filter-api
+    env: node
+    plan: free
+    region: oregon
+    rootDir: .
+    buildCommand: npm install
+    startCommand: npm --workspace apps/api run start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: generated-filters
+      - key: GENERATION_RATE_LIMIT_MAX
+        value: 25
+      - key: GENERATION_RATE_LIMIT_WINDOW_MS
+        value: 3600000
+      - key: ADMIN_AUTH_RATE_LIMIT_MAX
+        value: 8
+      - key: ADMIN_AUTH_RATE_LIMIT_WINDOW_MS
+        value: 900000
+      - key: PUBLIC_API_URL
+        sync: false

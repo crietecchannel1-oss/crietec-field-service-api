@@ -1,0 +1,37 @@
+{
+    "functions":  [
+                      {
+                          "source":  "apps/api",
+                          "codebase":  "api",
+                          "runtime":  "nodejs20",
+                          "ignore":  [
+                                         "node_modules",
+                                         ".git",
+                                         "firebase-debug.log",
+                                         "firebase-debug.*.log"
+                                     ]
+                      }
+                  ],
+    "hosting":  {
+                    "public":  "apps/admin-web/dist",
+                    "ignore":  [
+                                   "firebase.json",
+                                   "**/.*",
+                                   "**/node_modules/**"
+                               ],
+                    "rewrites":  [
+                                     {
+                                         "source":  "/api/**",
+                                         "function":  {
+                                                          "functionId":  "api",
+                                                          "region":  "us-central1"
+                                                      }
+                                     },
+                                     {
+                                         "source":  "**",
+                                         "destination":  "/index.html"
+                                     }
+                                 ],
+                    "site":  "filter-1097d"
+                }
+}

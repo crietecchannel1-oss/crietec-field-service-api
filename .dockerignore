@@ -1,0 +1,10 @@
+.git
+node_modules
+apps/*/node_modules
+apps/admin-web/dist
+.expo
+.eas
+.env.local
+.env*.local
+npm-debug.log*
+.DS_Store
