@@ -14,7 +14,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://localhost:3333"
+        "EXPO_PUBLIC_API_URL": "https://crietec-filter-api.onrender.com"
       }
     },
     "production": {
