@@ -25,7 +25,8 @@ const existing = existsSync(envPath) ? readFileSync(envPath, 'utf8') : '';
 const lines = existing.split(/\r?\n/).filter(Boolean);
 const updates = new Map([
   ['PUBLIC_API_URL', apiUrl],
-  ['EXPO_PUBLIC_API_URL', apiUrl]
+  ['EXPO_PUBLIC_API_URL', apiUrl],
+  ['VITE_API_URL', apiUrl]
 ]);
 const seen = new Set();
 const nextLines = lines.map((line) => {
@@ -42,4 +43,4 @@ for (const [name, value] of updates) {
 }
 
 writeFileSync(envPath, `${nextLines.join('\n')}\n`, 'utf8');
-console.log('URL da API configurada em PUBLIC_API_URL e EXPO_PUBLIC_API_URL.');
+console.log('URL da API configurada em PUBLIC_API_URL, EXPO_PUBLIC_API_URL e VITE_API_URL.');

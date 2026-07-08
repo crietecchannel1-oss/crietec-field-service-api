@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Ban, CreditCard, Database, DollarSign, ImagePlus, RefreshCw, Users } from 'lucide-react';
 import './styles.css';
 
-const API_URL = 'http://localhost:3333';
+const API_URL = import.meta.env.VITE_API_URL || 'https://crietec-filter-api.onrender.com';
 
 function App() {
   const [overview, setOverview] = useState(null);
