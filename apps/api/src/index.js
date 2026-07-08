@@ -274,6 +274,32 @@ function assertPromptAllowed(prompt) {
   }
 }
 
+function normalizeGenerationError(error) {
+  const message = String(error?.message || '');
+  const code = String(error?.code || error?.error?.code || '');
+  const statusCode = Number(error?.status || error?.statusCode || 400);
+  const billingLimitReached = /billing hard limit|insufficient_quota|quota|billing/i.test(`${code} ${message}`);
+
+  if (billingLimitReached) {
+    return {
+      statusCode: 402,
+      message: 'A IA atingiu o limite de uso/cobranca da conta OpenAI. Para gerar filtros reais, ajuste o limite ou adicione saldo na plataforma OpenAI.'
+    };
+  }
+
+  if (statusCode === 429) {
+    return {
+      statusCode: 429,
+      message: 'Muitas geracoes em pouco tempo. Aguarde um pouco e tente novamente.'
+    };
+  }
+
+  return {
+    statusCode: error?.statusCode || statusCode || 400,
+    message: error?.message || 'Nao foi possivel gerar o filtro'
+  };
+}
+
 
 
 function buildUserDataExport(userId) {
@@ -540,7 +566,8 @@ app.post('/generations', generationRateLimit, upload.single('image'), async (req
     saveStore();
     res.status(201).json({ generation, user });
   } catch (error) {
-res.status(error.statusCode || 400).json({ error: error.message || 'Nao foi possivel gerar o filtro' });
+    const normalizedError = normalizeGenerationError(error);
+    res.status(normalizedError.statusCode).json({ error: normalizedError.message });
   }
 });
 
